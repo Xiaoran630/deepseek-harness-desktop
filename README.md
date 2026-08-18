@@ -6,7 +6,8 @@ DeepSeek Harness（`@deepseek-ai/dsh`）的 Windows 桌面版。把官方的 Age
 
 ## 功能特性
 
-- 🖥️ **开箱即用**：双击 exe 即启动，首次启动自动安装官方 dsh，之后秒开
+- 🖥️ **开箱即用**：双击启动，首次自动安装官方 dsh，之后秒开
+- 💻 **跨平台**：支持 Windows（exe/zip）与 macOS（dmg/tar.gz）
 - 🔄 **自动更新**：每次启动后台检查官方 npm 最新版，发现新版提示一键升级，无需重装
 - 🐋 **蓝色鲸鱼图标**：DeepSeek 官方 logo 作为应用与托盘图标
 - 📌 **系统托盘**：点 X 关闭时可选择「隐藏到系统托盘」后台运行，托盘右键菜单提供打开主页面 / 检查更新 / 关闭
@@ -14,7 +15,16 @@ DeepSeek Harness（`@deepseek-ai/dsh`）的 Windows 桌面版。把官方的 Age
 
 ## 下载安装
 
-从 [Releases](../../releases) 页面下载最新的 `DeepSeek Harness Setup *.exe`，双击安装即可（可选安装目录，自动创建桌面/开始菜单快捷方式）。
+从 [Releases](../../releases) 页面下载对应平台的安装包：
+
+| 平台 | 文件 | 说明 |
+|---|---|---|
+| Windows | `DeepSeek Harness Setup *.exe` | 安装程序，双击安装（可选目录，自动创建快捷方式） |
+| Windows | `*-win.zip` | 免安装压缩包，解压即用 |
+| macOS (Intel) | `*.dmg` | 双击挂载后拖入「应用程序」文件夹 |
+| macOS (Intel) | `*-mac.tar.gz` | 压缩包，解压 `.app` 拖入「应用程序」 |
+
+> ⚠️ macOS 版暂未代码签名（无 Apple 开发者证书），首次打开若被 Gatekeeper 拦截：右键应用图标 →「打开」，或执行 `xattr -cr "/Applications/DeepSeek Harness.app"`。Windows 版同理，SmartScreen 提示时点「仍要运行」。
 
 ## 使用说明
 
