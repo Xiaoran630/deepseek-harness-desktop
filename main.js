@@ -294,9 +294,14 @@ function showMainWindow() {
 /** 创建系统托盘图标 + 右键菜单 */
 function createTray() {
   if (tray) return;
-  // 托盘图标用多尺寸 .ico（Windows 托盘最佳适配），nativeImage 支持 asar 内路径
-  let icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.ico'));
-  if (icon.isEmpty()) icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray.png'));
+  // 托盘图标：macOS 菜单栏用 PNG，Windows 托盘用多尺寸 .ico
+  let icon;
+  if (process.platform === 'darwin') {
+    icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray.png'));
+  } else {
+    icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.ico'));
+    if (icon.isEmpty()) icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray.png'));
+  }
   tray = new Tray(icon);
   tray.setToolTip('DeepSeek Harness');
   const contextMenu = Menu.buildFromTemplate([
