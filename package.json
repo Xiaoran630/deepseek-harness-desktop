@@ -1,0 +1,59 @@
+{
+  "name": "dsh-desktop",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness 桌面版 —— 内置运行时自动更新官方 dsh",
+  "main": "main.js",
+  "author": "He Wei",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "npm": "^10.9.2"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.deepseek.dsh.desktop",
+    "productName": "DeepSeek Harness",
+    "asarUnpack": [
+      "node_modules/npm/**",
+      "node_modules/@npmcli/**",
+      "node_modules/@isaacs/**",
+      "patch-browse.js"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "patch-browse.js",
+      "assets/**",
+      "node_modules/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepSeek Harness"
+    }
+  }
+}
