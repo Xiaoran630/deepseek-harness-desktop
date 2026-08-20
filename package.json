@@ -8,7 +8,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win",
-    "dist:mac": "electron-builder --mac"
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
@@ -72,6 +73,21 @@
       ],
       "icon": "assets/icon.icns",
       "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "artifactName": "${productName}-${version}-linux.${ext}",
+      "target": [
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-512.png",
+      "category": "Development",
+      "maintainer": "He Wei <2966487126@qq.com>",
+      "synopsis": "DeepSeek Harness 桌面版"
     },
     "nsis": {
       "oneClick": false,

@@ -1,13 +1,13 @@
 # DeepSeek Harness Desktop
 
-DeepSeek Harness（`@deepseek-ai/dsh`）的 Windows 桌面版。把官方的 Agent 命令行工具打成一个开箱即用的桌面应用——Electron 壳 + 运行时自动安装/更新官方 dsh，**官方发版即自动跟进，无需重新打包**。
+DeepSeek Harness（`@deepseek-ai/dsh`）的跨平台桌面版（Windows / macOS / Linux）。把官方的 Agent 命令行工具打成一个开箱即用的桌面应用——Electron 壳 + 运行时自动安装/更新官方 dsh，**官方发版即自动跟进，无需重新打包**。
 
 ![Electron](https://img.shields.io/badge/Electron-38-47848f) ![Node](https://img.shields.io/badge/Node-22.22-339933) ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ## 功能特性
 
 - 🖥️ **开箱即用**：双击启动，首次自动安装官方 dsh，之后秒开
-- 💻 **跨平台**：支持 Windows（exe/zip）与 macOS（dmg/tar.gz）
+- 💻 **跨平台**：支持 Windows（exe/zip）、macOS（dmg/tar.gz）与 Linux（tar.gz）
 - 🔄 **自动更新**：每次启动后台检查官方 npm 最新版，发现新版提示一键升级，无需重装
 - 🐋 **蓝色鲸鱼图标**：DeepSeek 官方 logo 作为应用与托盘图标
 - 📌 **系统托盘**：点 X 关闭时可选择「隐藏到系统托盘」后台运行，托盘右键菜单提供打开主页面 / 检查更新 / 关闭
@@ -23,6 +23,7 @@ DeepSeek Harness（`@deepseek-ai/dsh`）的 Windows 桌面版。把官方的 Age
 | Windows | `*-win.zip` | 免安装压缩包，解压即用 |
 | macOS (Intel) | `*.dmg` | 双击挂载后拖入「应用程序」文件夹 |
 | macOS (Intel) | `*-mac.tar.gz` | 压缩包，解压 `.app` 拖入「应用程序」 |
+| Linux (x64) | `*-linux.tar.gz` | 压缩包，解压后运行 `deepseek-harness` |
 
 > ⚠️ macOS 版暂未代码签名（无 Apple 开发者证书），首次打开若被 Gatekeeper 拦截：右键应用图标 →「打开」，或执行 `xattr -cr "/Applications/DeepSeek Harness.app"`。Windows 版同理，SmartScreen 提示时点「仍要运行」。
 
@@ -47,6 +48,8 @@ DeepSeek Harness（`@deepseek-ai/dsh`）的 Windows 桌面版。把官方的 Age
 npm install          # 使用国内镜像（见 .npmrc）
 npm start            # 开发运行
 npm run dist         # 打包 Windows 安装程序（输出到 release/）
+npm run dist:mac     # 打包 macOS（需在 macOS 上执行，输出 dmg/tar.gz）
+npm run dist:linux   # 打包 Linux（输出 tar.gz）
 ```
 
 ## 技术要点
